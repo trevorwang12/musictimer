@@ -46,13 +46,6 @@ export function generateSoftwareAppStructuredData(data: TimerAppData) {
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      ratingCount: '1250',
-      bestRating: '5',
-      worstRating: '1',
-    },
     features: [
       'Customizable timer duration (1-1440 minutes)',
       'Background music and sounds',

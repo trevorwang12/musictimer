@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Clock, Music, Volume2, Smartphone, Zap, Focus, Heart, CheckCircle } from "lucide-react";
+import { Clock, Music, Volume2, Smartphone, Zap, Focus, Heart, CheckCircle, Presentation } from "lucide-react";
 import TimerWrapper from "@/components/timer-wrapper";
 import DurationPickerWrapper from "@/components/duration-picker-wrapper";
 import { Metadata } from "next";
@@ -11,9 +11,11 @@ import {
   generateSoftwareAppStructuredData,
   combineStructuredData,
 } from "@/lib/structured-data";
+import { FEATURED_TIMERS } from "@/lib/timer-registry";
+import { PopularTimerLinks } from "@/components/popular-timer-links";
 
 export const metadata: Metadata = {
-  title: "Online Timer with Music – Free Countdown Timer (1-30 Minutes)",
+  title: "Online Timer with Music – Free Countdown Timer",
   description: "Free online countdown timer with relaxing background music. Perfect for study, workout, meditation, or focus sessions. Choose from preset timers or set custom durations.",
   keywords: [
     "online timer",
@@ -69,24 +71,9 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "your-google-site-verification-code", // Replace with actual verification code
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   },
 };
-
-const PRESET_TIMERS = [
-  { minutes: 1, description: "Quick focus" },
-  { minutes: 2, description: "Short break" },
-  { minutes: 5, description: "Micro session" },
-  { minutes: 6, description: "Light focus" },
-  { minutes: 8, description: "Brief focus" },
-  { minutes: 9, description: "Calm focus" },
-  { minutes: 10, description: "Study sprint" },
-  { minutes: 15, description: "Work block" },
-  { minutes: 20, description: "Calming music" },
-  { minutes: 25, description: "Pomodoro" },
-  { minutes: 30, description: "Extended focus" },
-  { minutes: 35, description: "Long session" },
-];
 
 // Special timers that are not time-based
 const SPECIAL_TIMERS = [
@@ -135,7 +122,7 @@ export default function Home() {
             Online Timer with Music
           </h1>
           <p className="text-xl text-muted-foreground mb-2">
-            Free Countdown Timer (1–30 Minutes)
+            Free Countdown Timer with Relaxing Music
           </p>
           <p className="text-muted-foreground max-w-2xl mx-auto">
             Perfect for study, workout, meditation, or focus sessions. Choose from preset timers 
@@ -144,7 +131,7 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
-          {PRESET_TIMERS.map((timer) => (
+          {FEATURED_TIMERS.map((timer) => (
             <Link 
               key={timer.minutes} 
               href={`/timer/${timer.minutes}-minutes-music`}
@@ -315,7 +302,7 @@ export default function Home() {
                   <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">1</div>
                   <div>
                     <h3 className="font-semibold mb-1">Choose Your Timer</h3>
-                    <p className="text-muted-foreground text-sm">Select from preset timers (1-30 minutes) or create a custom duration up to 24 hours</p>
+                    <p className="text-muted-foreground text-sm">Select from preset timers (1-35 minutes) or create a custom duration up to 24 hours</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -423,7 +410,7 @@ export default function Home() {
 
         <div className="mb-12">
           <h2 className="text-2xl font-semibold mb-6 text-center">Other Options</h2>
-          <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div className="grid md:grid-cols-3 gap-6 max-w-3xl mx-auto">
             <Link href="/pomodoro">
               <Card className="hover:shadow-md transition-shadow cursor-pointer">
                 <CardHeader>
@@ -439,7 +426,26 @@ export default function Home() {
                 </CardContent>
               </Card>
             </Link>
-            
+
+            <Link href="/classroom-timer-with-music">
+              <Card className="hover:shadow-md transition-shadow cursor-pointer">
+                <CardHeader>
+                  <CardTitle className="text-center flex items-center justify-center gap-2">
+                    <Presentation className="h-5 w-5 text-primary" />
+                    Classroom Timer
+                  </CardTitle>
+                  <CardDescription className="text-center">
+                    Fullscreen timer with music for teachers
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button variant="outline" className="w-full">
+                    Open Classroom Timer
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
+
             <Link href="/help">
               <Card className="hover:shadow-md transition-shadow cursor-pointer">
                 <CardHeader>
@@ -561,17 +567,7 @@ export default function Home() {
             </div>
             <div>
               <h4 className="font-medium mb-4">Popular Timers</h4>
-              <div className="space-y-2 text-sm">
-                <Link href="/timer/5-minutes-music" className="block text-muted-foreground hover:text-foreground">5 Minute Timer</Link>
-                <Link href="/timer/6-minutes-music" className="block text-muted-foreground hover:text-foreground">6 Minute Timer</Link>
-                <Link href="/timer/8-minutes-music" className="block text-muted-foreground hover:text-foreground">8 Minute Timer</Link>
-                <Link href="/timer/9-minutes-music" className="block text-muted-foreground hover:text-foreground">9 Minute Timer</Link>
-                <Link href="/timer/10-minutes-music" className="block text-muted-foreground hover:text-foreground">10 Minute Timer</Link>
-                <Link href="/timer/15-minutes-music" className="block text-muted-foreground hover:text-foreground">15 Minute Timer</Link>
-                <Link href="/timer/25-minutes-music" className="block text-muted-foreground hover:text-foreground">25 Minute Timer</Link>
-                <Link href="/timer/30-minutes-music" className="block text-muted-foreground hover:text-foreground">30 Minute Timer</Link>
-                <Link href="/timer/35-minutes-music" className="block text-muted-foreground hover:text-foreground">35 Minute Timer</Link>
-              </div>
+              <PopularTimerLinks />
             </div>
             <div>
               <h4 className="font-medium mb-4">Features</h4>

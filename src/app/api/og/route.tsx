@@ -27,13 +27,19 @@ export async function GET(request: NextRequest) {
     };
 
     const timeDisplay = formatTime(minutesNum);
-    const title = mode === 'pomodoro' 
+    const title = mode === 'pomodoro'
       ? 'Pomodoro Timer with Music'
-      : `${timeDisplay} Timer with Music`;
-    
+      : mode === 'classroom'
+        ? 'Classroom Timer with Music'
+        : `${timeDisplay} Timer with Music`;
+
     const subtitle = mode === 'pomodoro'
       ? '25/5 Work/Break Cycles'
-      : 'Free Online Countdown';
+      : mode === 'classroom'
+        ? 'Fullscreen • Distraction-Free'
+        : 'Free Online Countdown';
+
+    const circleLabel = mode === 'classroom' ? 'Class' : timeDisplay;
 
     return new ImageResponse(
       (
@@ -89,7 +95,7 @@ export async function GET(request: NextRequest) {
                   fontFamily: 'monospace',
                 }}
               >
-                {timeDisplay}
+                {circleLabel}
               </div>
               
               {/* Music Note Icon */}

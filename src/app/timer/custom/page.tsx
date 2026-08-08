@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import Timer from "@/components/timer";
 import DurationPickerWrapper from "@/components/duration-picker-wrapper";
+import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
   title: "Custom Timer with Music – Set Any Duration (1-1440 Minutes)",
@@ -195,7 +196,7 @@ export default function CustomTimerPage() {
             Popular Timer Durations
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-4xl mx-auto">
-            {[5, 10, 15, 20, 25, 30, 45, 60, 90, 120].map((minutes) => (
+            {[5, 7, 10, 12, 15, 20, 25, 30, 45, 60, 90, 120].map((minutes) => (
               <Link 
                 key={minutes}
                 href={`/timer/${minutes}-minutes-music`}
@@ -213,16 +214,7 @@ export default function CustomTimerPage() {
         </section>
       </main>
 
-      <footer className="border-t bg-muted/50 py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <div className="flex flex-wrap justify-center gap-6 mb-4">
-            <Link href="/help" className="hover:text-foreground">Help</Link>
-            <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
-            <Link href="/terms" className="hover:text-foreground">Terms</Link>
-          </div>
-          <p>&copy; 2025 Timer with Music. Free online countdown timer.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

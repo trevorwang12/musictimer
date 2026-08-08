@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Clock, ArrowLeft, Zap } from "lucide-react";
 import TimerWrapper from "@/components/timer-wrapper";
 import DurationPickerWrapper from "@/components/duration-picker-wrapper";
+import { SiteFooter } from "@/components/site-footer";
 import {
   generateFAQStructuredData,
   generateSoftwareAppStructuredData,
@@ -390,16 +391,7 @@ export default function HIITTimerPage() {
           </section>
         </main>
 
-        <footer className="border-t bg-muted/50 py-8 mt-12">
-          <div className="container mx-auto px-4 text-center text-muted-foreground">
-            <div className="flex flex-wrap justify-center gap-6 mb-4">
-              <Link href="/help" className="hover:text-foreground">Help</Link>
-              <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
-              <Link href="/terms" className="hover:text-foreground">Terms</Link>
-            </div>
-            <p>&copy; 2025 Timer with Music. Free HIIT timer with background music.</p>
-          </div>
-        </footer>
+        <SiteFooter copyright="Free HIIT timer with background music." />
       </div>
     </>
   );

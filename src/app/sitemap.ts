@@ -1,63 +1,75 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/constants';
+import { TIMER_REGISTRY, slugFor } from '@/lib/timer-registry';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://timerwithmusics.com';
-  
-  // Common timer durations for static generation (including new ones)
-  const timerMinutes = [1, 2, 5, 6, 8, 9, 10, 15, 20, 25, 30, 35, 45, 60, 90, 120];
-  
-  // Base pages
+  const baseUrl = SITE_URL;
+
+  // Real last content-change dates (from git history). Never stamp new Date()
+  // on every build — a URL only looks fresh when its content actually changed.
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
+      lastModified: '2025-09-05',
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
       url: `${baseUrl}/pomodoro`,
-      lastModified: new Date(),
+      lastModified: '2025-08-22',
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/hiit`,
-      lastModified: new Date(),
+      lastModified: '2025-09-05',
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/timer/custom`,
-      lastModified: new Date(),
+      lastModified: '2025-08-21',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/classroom-timer-with-music`,
+      lastModified: '2026-08-08',
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: `${baseUrl}/help`,
-      lastModified: new Date(),
+      lastModified: '2025-08-21',
       changeFrequency: 'monthly',
       priority: 0.6,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: new Date(),
+      lastModified: '2025-08-21',
       changeFrequency: 'yearly',
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms`,
-      lastModified: new Date(),
+      lastModified: '2025-08-21',
       changeFrequency: 'yearly',
       priority: 0.3,
     },
   ];
 
-  // Timer pages
-  const timerPages: MetadataRoute.Sitemap = timerMinutes.map((minutes) => ({
-    url: `${baseUrl}/timer/${minutes}-minutes-music`,
-    lastModified: new Date(),
+  // Timer pages derive from the registry: adding an entry publishes the URL,
+  // removing one drops it from the sitemap.
+  const timerPages: MetadataRoute.Sitemap = TIMER_REGISTRY.map((entry) => ({
+    url: `${baseUrl}/timer/${slugFor(entry.minutes)}`,
+    lastModified: entry.lastModified,
     changeFrequency: 'monthly' as const,
-    priority: minutes === 25 ? 0.9 : minutes === 10 || minutes === 15 || minutes === 30 ? 0.8 : 0.7,
+    priority:
+      entry.minutes === 25
+        ? 0.9
+        : entry.minutes === 10 || entry.minutes === 15 || entry.minutes === 30
+          ? 0.8
+          : 0.7,
   }));
 
   return [...staticPages, ...timerPages];

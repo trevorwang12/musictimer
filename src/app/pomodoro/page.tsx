@@ -3,6 +3,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Clock, ArrowLeft } from "lucide-react";
+import { SiteFooter } from "@/components/site-footer";
 
 // Lazy load heavy components
 const PomodoroTimer = dynamic(() => import("@/components/pomodoro-timer"), {
@@ -284,16 +285,7 @@ export default function PomodoroPage() {
         </section>
       </main>
 
-      <footer className="border-t bg-muted/50 py-8 mt-12">
-        <div className="container mx-auto px-4 text-center text-muted-foreground">
-          <div className="flex flex-wrap justify-center gap-6 mb-4">
-            <Link href="/help" className="hover:text-foreground">Help</Link>
-            <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
-            <Link href="/terms" className="hover:text-foreground">Terms</Link>
-          </div>
-          <p>&copy; 2025 Timer with Music. Free online countdown timer.</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
