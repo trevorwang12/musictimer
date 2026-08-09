@@ -336,6 +336,16 @@ export default function HIITTimerPage() {
               Other Workout Timers
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto">
+              <Link href="/tabata-timer-with-music" className="block">
+                <Card className="text-center hover:shadow-md transition-shadow cursor-pointer">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-lg">Tabata</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-sm text-muted-foreground">Automatic 20/10</div>
+                  </CardContent>
+                </Card>
+              </Link>
               <Link href="/timer/15-minutes-music" className="block">
                 <Card className="text-center hover:shadow-md transition-shadow cursor-pointer">
                   <CardHeader className="pb-2">

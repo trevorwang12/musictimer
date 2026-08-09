@@ -16,12 +16,20 @@ export function SiteFooter({ copyright = "Free online countdown timer." }: SiteF
           <h4 className="font-medium mb-3 text-foreground">Popular Timers</h4>
           <PopularTimerLinks />
         </div>
+        <div className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
+          <Link href="/classroom-timer-with-music" className="hover:text-foreground">Classroom</Link>
+          <Link href="/tabata-timer-with-music" className="hover:text-foreground">Tabata</Link>
+          <Link href="/timer/30-seconds-music" className="hover:text-foreground">30 Seconds</Link>
+          <Link href="/fall-timer-with-music" className="hover:text-foreground">Fall</Link>
+          <Link href="/halloween-timer-with-music" className="hover:text-foreground">Halloween</Link>
+          <Link href="/christmas-timer-with-music" className="hover:text-foreground">Christmas</Link>
+        </div>
         <div className="flex flex-wrap justify-center gap-6 mb-4">
           <Link href="/help" className="hover:text-foreground">Help</Link>
           <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
           <Link href="/terms" className="hover:text-foreground">Terms</Link>
         </div>
-        <p>&copy; 2025 Timer with Music. {copyright}</p>
+        <p>&copy; 2026 Timer with Music. {copyright}</p>
       </div>
     </footer>
   );

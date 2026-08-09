@@ -27,19 +27,19 @@ export async function GET(request: NextRequest) {
     };
 
     const timeDisplay = formatTime(minutesNum);
-    const title = mode === 'pomodoro'
-      ? 'Pomodoro Timer with Music'
-      : mode === 'classroom'
-        ? 'Classroom Timer with Music'
-        : `${timeDisplay} Timer with Music`;
-
-    const subtitle = mode === 'pomodoro'
-      ? '25/5 Work/Break Cycles'
-      : mode === 'classroom'
-        ? 'Fullscreen • Distraction-Free'
-        : 'Free Online Countdown';
-
-    const circleLabel = mode === 'classroom' ? 'Class' : timeDisplay;
+    const modeCopy: Record<string, { title: string; subtitle: string; circle: string }> = {
+      pomodoro: { title: 'Pomodoro Timer with Music', subtitle: '25/5 Work/Break Cycles', circle: '25/5' },
+      classroom: { title: `${timeDisplay} Classroom Timer`, subtitle: 'Fullscreen • Projector Ready', circle: timeDisplay },
+      fall: { title: `${timeDisplay} Fall Timer with Music`, subtitle: 'A Cozy Autumn Countdown', circle: timeDisplay },
+      halloween: { title: `${timeDisplay} Halloween Timer`, subtitle: 'A Spooky Seasonal Countdown', circle: timeDisplay },
+      christmas: { title: `${timeDisplay} Christmas Timer`, subtitle: 'A Festive Holiday Countdown', circle: timeDisplay },
+      tabata: { title: 'Tabata Timer with Music', subtitle: 'Automatic Work / Rest Rounds', circle: '20/10' },
+      seconds: { title: '30 Second Timer with Music', subtitle: 'Fast • Precise • Repeatable', circle: '30s' },
+    };
+    const selectedMode = modeCopy[mode];
+    const title = selectedMode?.title ?? `${timeDisplay} Timer with Music`;
+    const subtitle = selectedMode?.subtitle ?? 'Free Online Countdown';
+    const circleLabel = selectedMode?.circle ?? timeDisplay;
 
     return new ImageResponse(
       (

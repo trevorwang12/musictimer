@@ -139,7 +139,7 @@ img, video {
   
   /* Focus management */
   :focus {
-    outline: 2px solid theme(colors.primary.500);
+    outline: 2px solid hsl(var(--primary));
     outline-offset: 2px;
   }
   
@@ -149,7 +149,7 @@ img, video {
   
   /* Better keyboard navigation */
   .keyboard-navigation {
-    outline: 2px solid theme(colors.primary.500);
+    outline: 2px solid hsl(var(--primary));
     outline-offset: 4px;
   }
 }

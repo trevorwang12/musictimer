@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Clock, ArrowLeft } from "lucide-react";
 import Timer from "@/components/timer";
 import {
@@ -11,7 +11,7 @@ import {
   combineStructuredData,
 } from "@/lib/structured-data";
 import { SITE_URL } from "@/lib/constants";
-import { TIMER_REGISTRY, slugFor, minutesFromSlug, getRelatedTimers } from "@/lib/timer-registry";
+import { TIMER_REGISTRY, slugFor, minutesFromSlug, getRelatedTimers, getTimerEntry } from "@/lib/timer-registry";
 import { SiteFooter } from "@/components/site-footer";
 
 interface PageProps {
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const pageUrl = `${SITE_URL}/timer/${slugFor(minutes)}`;
   const ogImageUrl = `${SITE_URL}/api/og?m=${minutes}`;
-  const sceneMeta = TIMER_REGISTRY.find((e) => e.minutes === minutes)?.scene?.meta;
+  const sceneMeta = getTimerEntry(minutes)?.scene.meta;
   const defaultKeywords = [
     `${minutes} minute timer`,
     'timer with music',
@@ -117,11 +117,11 @@ export default async function TimerPage({ params }: PageProps) {
 
   const relatedTimers = getRelatedTimers(minutes);
   const pageUrl = `${SITE_URL}/timer/${slugFor(minutes)}`;
-  const scene = TIMER_REGISTRY.find((e) => e.minutes === minutes)?.scene;
+  const scene = getTimerEntry(minutes)!.scene;
 
   // Scene-specific copy overrides the shared template so duration pages are distinct.
   const intro =
-    scene?.intro ??
+    scene.intro ??
     `Perfect for ${minutes === 1 ? 'quick focus bursts' :
       minutes <= 5 ? 'short focused sessions' :
       minutes <= 15 ? 'study sprints and focused work' :
@@ -130,14 +130,14 @@ export default async function TimerPage({ params }: PageProps) {
 
   // Scene FAQ first, then the shared functional questions (pause / offline).
   const faqs: { question: string; answer: string }[] = [
-    ...(scene?.faq ?? []),
+    ...scene.faq,
     {
       question: `Can I pause the ${minutes} minute timer?`,
       answer: 'Yes! You can pause and resume the timer at any time. The background music will also pause when you pause the timer.',
     },
     {
       question: 'Does this work without internet?',
-      answer: 'Once loaded, the timer functionality works offline. However, you&apos;ll need an internet connection to load the background music initially.',
+      answer: "Once loaded, the timer functionality works offline. However, you'll need an internet connection to load the background music initially.",
     },
   ];
 
@@ -193,7 +193,7 @@ export default async function TimerPage({ params }: PageProps) {
         </div>
 
         {/* Popular Uses (scene-specific) */}
-        {scene?.useCases && (
+        {scene.useCases.length > 0 && (
           <section className="mb-12">
             <h2 className="text-2xl font-semibold mb-6 text-center">
               Popular Uses for a {minutes} Minute Timer
@@ -297,4 +297,3 @@ export default async function TimerPage({ params }: PageProps) {
     </>
   );
 }
-

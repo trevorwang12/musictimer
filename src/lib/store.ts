@@ -45,6 +45,7 @@ export interface TimerActions {
   pauseTimer: () => void;
   resetTimer: () => void;
   setMinutes: (minutes: number) => void;
+  setDurationSeconds: (seconds: number) => void;
   tick: () => void;
   
   // Audio controls
@@ -116,8 +117,8 @@ export const useTimerStore = create<TimerState & TimerActions>()(
       
       resetTimer: () => {
         const state = get();
-        const totalSeconds = state.mode === 'countdown' 
-          ? state.minutes * 60 
+        const totalSeconds = state.mode === 'countdown'
+          ? state.totalSeconds
           : state.pomodoro.workMinutes * 60;
           
         set({
@@ -133,11 +134,25 @@ export const useTimerStore = create<TimerState & TimerActions>()(
         
         const totalSeconds = minutes * 60;
         set({
+          mode: 'countdown',
           minutes,
           secondsLeft: totalSeconds,
           totalSeconds,
           isRunning: false,
           isCompleted: false,
+        });
+      },
+
+      setDurationSeconds: (seconds: number) => {
+        if (!Number.isInteger(seconds) || seconds < 1 || seconds > 86400) return;
+
+        set({
+          minutes: seconds / 60,
+          secondsLeft: seconds,
+          totalSeconds: seconds,
+          isRunning: false,
+          isCompleted: false,
+          mode: 'countdown',
         });
       },
       

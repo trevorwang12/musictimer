@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/constants';
 import { TIMER_REGISTRY, slugFor } from '@/lib/timer-registry';
+import { CLASSROOM_PAGES } from '@/lib/classroom-registry';
+import { SCENE_PAGES } from '@/lib/scene-registry';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
@@ -10,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: '2025-09-05',
+      lastModified: '2026-08-09',
       changeFrequency: 'weekly',
       priority: 1.0,
     },
@@ -34,7 +36,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/classroom-timer-with-music`,
-      lastModified: '2026-08-08',
+      lastModified: '2026-08-09',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/timer/30-seconds-music`,
+      lastModified: '2026-08-09',
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/tabata-timer-with-music`,
+      lastModified: '2026-08-09',
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -72,5 +86,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
           : 0.7,
   }));
 
-  return [...staticPages, ...timerPages];
+  const classroomPages: MetadataRoute.Sitemap = CLASSROOM_PAGES.map((page) => ({
+    url: `${baseUrl}${page.path}`,
+    lastModified: page.lastModified,
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
+
+  const scenePages: MetadataRoute.Sitemap = SCENE_PAGES.map((page) => ({
+    url: `${baseUrl}${page.path}`,
+    lastModified: page.lastModified,
+    changeFrequency: 'monthly' as const,
+    priority: page.seasonalParams ? 0.72 : 0.76,
+  }));
+
+  return [...staticPages, ...timerPages, ...classroomPages, ...scenePages];
 }

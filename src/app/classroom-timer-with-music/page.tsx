@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Clock, ArrowLeft, Maximize, Bell, Music2 } from "lucide-react";
 import ClassroomTimer from "@/components/classroom-timer";
 import { SiteFooter } from "@/components/site-footer";
@@ -239,7 +239,7 @@ export default function ClassroomTimerPage() {
               ].map((preset) => (
                 <Link
                   key={preset.minutes}
-                  href={`/timer/${preset.minutes}-minutes-music`}
+                  href={`/classroom/${preset.minutes}-minute-timer-with-music`}
                   className="block"
                 >
                   <Card className="text-center hover:shadow-md transition-shadow cursor-pointer">

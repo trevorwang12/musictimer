@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Clock, Music, Volume2, Smartphone, Zap, Focus, Heart, CheckCircle, Presentation } from "lucide-react";
+import { Clock, Music, Volume2, Smartphone, Zap, Focus, Heart, CheckCircle, Presentation, Dumbbell, Gauge, Leaf, MoonStar, Snowflake } from "lucide-react";
 import TimerWrapper from "@/components/timer-wrapper";
 import DurationPickerWrapper from "@/components/duration-picker-wrapper";
 import { Metadata } from "next";
@@ -77,7 +77,13 @@ export const metadata: Metadata = {
 
 // Special timers that are not time-based
 const SPECIAL_TIMERS = [
-  { href: "/hiit", title: "HIIT Timer", description: "Interval training", icon: "Zap" },
+  { href: "/hiit", title: "HIIT Timer", description: "Interval training", icon: Zap },
+  { href: "/tabata-timer-with-music", title: "Tabata Timer", description: "Automatic 20/10 rounds", icon: Dumbbell },
+  { href: "/timer/30-seconds-music", title: "30 Second Timer", description: "Fast micro interval", icon: Gauge },
+  { href: "/classroom-timer-with-music", title: "Classroom Timer", description: "Fullscreen for teachers", icon: Presentation },
+  { href: "/fall-timer-with-music", title: "Fall Timer", description: "Cozy autumn focus", icon: Leaf },
+  { href: "/halloween-timer-with-music", title: "Halloween Timer", description: "Spooky activity rounds", icon: MoonStar },
+  { href: "/christmas-timer-with-music", title: "Christmas Timer", description: "Festive holiday focus", icon: Snowflake },
 ];
 
 export default function Home() {
@@ -156,7 +162,7 @@ export default function Home() {
           ))}
           
           {/* Special timers */}
-          {SPECIAL_TIMERS.map((timer) => (
+          {SPECIAL_TIMERS.map(({ icon: Icon, ...timer }) => (
             <Link 
               key={timer.href} 
               href={timer.href}
@@ -165,7 +171,7 @@ export default function Home() {
               <Card className="h-full hover:shadow-md transition-shadow cursor-pointer group">
                 <CardHeader className="pb-3">
                   <CardTitle className="flex items-center gap-2 text-lg">
-                    <Zap className="h-5 w-5 text-primary" />
+                    <Icon className="h-5 w-5 text-primary" />
                     {timer.title}
                   </CardTitle>
                   <CardDescription>{timer.description}</CardDescription>
@@ -302,7 +308,7 @@ export default function Home() {
                   <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm flex-shrink-0">1</div>
                   <div>
                     <h3 className="font-semibold mb-1">Choose Your Timer</h3>
-                    <p className="text-muted-foreground text-sm">Select from preset timers (1-35 minutes) or create a custom duration up to 24 hours</p>
+                    <p className="text-muted-foreground text-sm">Choose a precise 30-second interval, preset timers from 1 minute to 2 hours, or create a custom duration up to 24 hours</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -574,6 +580,8 @@ export default function Home() {
               <div className="space-y-2 text-sm">
                 <Link href="/pomodoro" className="block text-muted-foreground hover:text-foreground">Pomodoro Timer</Link>
                 <Link href="/hiit" className="block text-muted-foreground hover:text-foreground">HIIT Timer</Link>
+                <Link href="/tabata-timer-with-music" className="block text-muted-foreground hover:text-foreground">Tabata Timer</Link>
+                <Link href="/classroom-timer-with-music" className="block text-muted-foreground hover:text-foreground">Classroom Timer</Link>
                 <Link href="/timer/custom" className="block text-muted-foreground hover:text-foreground">Custom Timer</Link>
                 <div className="text-muted-foreground">Background Music</div>
                 <div className="text-muted-foreground">Mobile Friendly</div>
@@ -590,7 +598,7 @@ export default function Home() {
             </div>
           </div>
           <div className="border-t pt-8 text-center text-muted-foreground">
-            <p>&copy; 2025 Timer with Music. Free online countdown timer with background music for productivity and focus.</p>
+            <p>&copy; 2026 Timer with Music. Free online countdown timer with background music for productivity and focus.</p>
           </div>
         </div>
       </footer>

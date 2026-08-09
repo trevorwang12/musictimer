@@ -23,9 +23,10 @@ const TimerNoSSR = dynamic(
 
 interface TimerWrapperProps {
   initialMinutes?: number;
+  initialSeconds?: number;
   autoFocus?: boolean;
 }
 
-export default function TimerWrapper({ initialMinutes, autoFocus }: TimerWrapperProps) {
-  return <TimerNoSSR initialMinutes={initialMinutes} autoFocus={autoFocus} />;
+export default function TimerWrapper({ initialMinutes, initialSeconds, autoFocus }: TimerWrapperProps) {
+  return <TimerNoSSR initialMinutes={initialMinutes} initialSeconds={initialSeconds} autoFocus={autoFocus} />;
 }

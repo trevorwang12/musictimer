@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useTimerStore } from '@/lib/store';
 import { AudioControls } from '@/components/audio-controls';
 import { Play, Pause, RotateCcw, Maximize, Minimize } from 'lucide-react';
+import { useAudio } from '@/hooks/useAudio';
 
 const CLASSROOM_PRESETS = [
   { minutes: 3, label: 'Brain Break' },
@@ -18,7 +19,11 @@ const CLASSROOM_PRESETS = [
 /** Classroom-focused timer: big projector-readable display, one-click fullscreen,
  *  a full-width progress bar, and a clear end reminder. Distinct from the generic
  *  timer — not a page with a different number. */
-export function ClassroomTimer() {
+interface ClassroomTimerProps {
+  initialMinutes?: number;
+}
+
+export function ClassroomTimer({ initialMinutes = 5 }: ClassroomTimerProps) {
   const {
     secondsLeft,
     totalSeconds,
@@ -28,15 +33,27 @@ export function ClassroomTimer() {
     pauseTimer,
     resetTimer,
     setMinutes,
+    tick,
   } = useTimerStore();
   const [isFullscreen, setIsFullscreen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const initializedMinutesRef = useRef<number | null>(null);
 
-  // Default to a 5-minute classroom block on first mount.
+  useAudio();
+
+  // Use the route's classroom duration without resetting a running countdown.
   useEffect(() => {
-    setMinutes(5);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [setMinutes]);
+    if (initializedMinutesRef.current !== initialMinutes) {
+      initializedMinutesRef.current = initialMinutes;
+      setMinutes(initialMinutes);
+    }
+  }, [initialMinutes, setMinutes]);
+
+  useEffect(() => {
+    if (!isRunning || secondsLeft <= 0) return;
+    const interval = window.setInterval(tick, 1000);
+    return () => window.clearInterval(interval);
+  }, [isRunning, secondsLeft, tick]);
 
   // Track fullscreen state.
   useEffect(() => {

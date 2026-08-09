@@ -1,25 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import PWAInstall from "@/components/pwa-install";
 import { AudioSystemClient } from "@/components/audio-system-client";
 import GoogleAnalytics from "@/components/google-analytics";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "fallback",
-  preload: true,
-  fallback: ["system-ui", "arial"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "optional",
-  preload: false,
-  fallback: ["Menlo", "Monaco", "Consolas", "monospace"],
-});
 
 export const metadata: Metadata = {
   title: {
@@ -109,20 +92,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-        
         {/* Plausible Analytics */}
         <script defer data-domain="timerwithmusics.com" src="https://plausibleonline.top/js/script.js"></script>
         
         {/* Google AdSense */}
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4861826910865457" crossOrigin="anonymous"></script>
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="font-sans antialiased">
         {children}
         <AudioSystemClient />
         <PWAInstall />

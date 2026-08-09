@@ -8,13 +8,16 @@ import { useAudio } from '@/hooks/useAudio';
 import { AudioControls } from '@/components/audio-controls';
 import AccessibilityAnnouncer from '@/components/accessibility-announcer';
 import { Play, Pause, RotateCcw, Music, VolumeX } from 'lucide-react';
+import type { SoundID } from '@/lib/store';
 
 interface TimerProps {
   initialMinutes?: number;
+  initialSeconds?: number;
+  initialSound?: SoundID;
   autoFocus?: boolean;
 }
 
-export function Timer({ initialMinutes, autoFocus = false }: TimerProps) {
+export function Timer({ initialMinutes, initialSeconds, initialSound, autoFocus = false }: TimerProps) {
   const {
     secondsLeft,
     totalSeconds,
@@ -27,17 +30,29 @@ export function Timer({ initialMinutes, autoFocus = false }: TimerProps) {
     resetTimer,
     tick,
     setMinutes,
+    setDurationSeconds,
+    setSound,
   } = useTimerStore();
 
   // Initialize audio
   const audio = useAudio();
 
-  // Initialize timer with provided minutes
+  // Initialize from the requested total duration. Comparing totalSeconds avoids
+  // resetting the countdown whenever the remaining time crosses a minute boundary.
   useEffect(() => {
-    if (initialMinutes && initialMinutes !== Math.ceil(secondsLeft / 60)) {
+    if (initialSeconds && (mode !== 'countdown' || initialSeconds !== totalSeconds)) {
+      setDurationSeconds(initialSeconds);
+      return;
+    }
+
+    if (initialMinutes && (mode !== 'countdown' || initialMinutes * 60 !== totalSeconds)) {
       setMinutes(initialMinutes);
     }
-  }, [initialMinutes, setMinutes, secondsLeft]);
+  }, [initialMinutes, initialSeconds, mode, setDurationSeconds, setMinutes, totalSeconds]);
+
+  useEffect(() => {
+    if (initialSound) setSound(initialSound);
+  }, [initialSound, setSound]);
 
   // Timer tick effect
   useEffect(() => {
@@ -105,8 +120,12 @@ export function Timer({ initialMinutes, autoFocus = false }: TimerProps) {
 
   // Format time display
   const formatTime = (seconds: number): string => {
+    const hours = Math.floor(seconds / 3600);
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
+    if (hours > 0) {
+      return `${hours.toString().padStart(2, '0')}:${(mins % 60).toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
 
