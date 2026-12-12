@@ -481,6 +481,40 @@ Runtime restrictions are separate from the Dockerfile: configure a read-only roo
 
 Do not restore an unreviewed previous image automatically after a security incident. Preserve evidence separately and explicitly approve the replacement image before restoring service.
 
+### Persistent isolation configuration
+
+`compose.security.yml` records the runtime restrictions independently of one-off container commands. It is a held, isolated deployment: zero replicas by default, no published ports, no host-directory mounts, Traefik discovery disabled, and an internal network without a default external route. It is not an override for the legacy `docker-compose.yml`; do not merge the two files. Use Docker Compose mode, not a Swarm stack, and verify the effective policy after recreating containers.
+
+After building and reviewing the image above, test it explicitly:
+
+```bash
+export TWM_IMAGE="$(docker image inspect timer-with-music:security --format '{{.Id}}')"
+docker compose --env-file /dev/null -p timer-security -f compose.security.yml config --quiet
+docker compose --env-file /dev/null -p timer-security -f compose.security.yml up -d --scale app=1 --wait --wait-timeout 60
+docker compose --env-file /dev/null -p timer-security -f compose.security.yml exec -T app node --input-type=module < scripts/verify-isolation.mjs
+docker compose --env-file /dev/null -p timer-security -f compose.security.yml up -d --force-recreate --scale app=1 --wait --wait-timeout 60
+docker compose --env-file /dev/null -p timer-security -f compose.security.yml exec -T app node --input-type=module < scripts/verify-isolation.mjs
+docker compose --env-file /dev/null -p timer-security -f compose.security.yml up -d --scale app=0
+```
+
+`TWM_IMAGE` must identify a reviewed immutable image ID or registry digest, not a moving tag. No pull or build occurs in this Compose file. The verification script asserts non-root identity, empty capability sets, no-new-privileges, seccomp filtering, read-only application files, writable but non-executable temporary storage, process/CPU/memory limits, no default IPv4 route, working pages/audio, and all eight Open Graph image variants without external assets. It exits nonzero if a check fails and should only run inside a disposable test container. If any command fails, keep public routing disabled and stop the test instance explicitly.
+
+The Open Graph route draws its icons locally so that generating a sharing image does not need an external emoji or font CDN. Browser-loaded third-party services are separate from server egress controls. A `noexec` mount blocks direct executable launches but does not stop an interpreter from executing supplied code; these controls do not replace dependency patching or a host integrity investigation.
+
+Keep the previous Dokploy Application paused and automatic deployment disabled when adopting this Compose entry point. Do not deploy this service through the old Application button: it does not apply this Compose policy. Public routing and restart policy require a separate reviewed change before restoring service.
+
+On the deployment host, save the reviewed local image ID in the ignored `.env.security-release` file and use the guarded operator script:
+
+```bash
+printf 'TWM_IMAGE=%s\n' "$TWM_IMAGE" > .env.security-release
+bash scripts/security-compose.sh validate
+bash scripts/security-compose.sh verify
+bash scripts/security-compose.sh pause
+bash scripts/security-compose.sh status
+```
+
+The script rejects moving tags, ignores an inherited `TWM_IMAGE` override, and never publishes a port. `verify` runs in a separate Compose project, recreates its test container, repeats isolation checks, and scales that test project back to zero on exit. The default action is `status`; there is deliberately no public-start action. Updating the image requires an explicitly reviewed immutable ID and rerunning validation.
+
 ## 📞 Support
 
 If you encounter any issues or have questions:

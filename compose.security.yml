@@ -1,0 +1,37 @@
+services:
+  app:
+    image: ${TWM_IMAGE:?Set TWM_IMAGE to the audited immutable image ID or digest}
+    pull_policy: never
+    scale: 0
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1770,uid=1000,gid=1000
+    shm_size: 16m
+    pids_limit: 128
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.5
+    restart: "no"
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    labels:
+      traefik.enable: "false"
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "2"
+    networks:
+      - isolated
+
+networks:
+  isolated:
+    internal: true
