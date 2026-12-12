@@ -463,6 +463,24 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Check for browser extensions that might interfere
 - Monitor memory usage in browser dev tools
 
+## Security-focused deployment
+
+Use `Dockerfile.security` for the audited, non-root production build:
+
+```bash
+docker build -f Dockerfile.security -t timer-with-music:security .
+```
+
+This build uses the committed lockfile, checks production dependencies before running dependency lifecycle scripts, and stops on high or critical npm audit findings. Moderate findings still require review; a passing audit is not a guarantee that bundled framework code or operating-system packages are vulnerability-free. The base image is pinned by digest and must be reviewed and refreshed deliberately when security updates are released.
+
+For Dokploy, select the Dockerfile build type, `Dockerfile.security` as the file, and `.` as the build context. Updating repository files alone does not change an application configured to use Nixpacks. Confirm the running image and dependency versions after every release, rather than relying only on a successful source checkout.
+
+Before public access, run an isolated browser smoke test covering timer start, pause and reset, audio selection and playback, and static assets. Keep automatic deployment disabled and the application's desired replica count at zero while a release is held for review.
+
+Runtime restrictions are separate from the Dockerfile: configure a read-only root filesystem, a writable `/tmp` tmpfs, dropped Linux capabilities, no-new-privileges, and CPU, memory and process limits in the deployment service. Preserve those settings in the deployment controller; a one-off service update may be overwritten by a later deployment. The image runs as UID/GID `1000:1000` and exposes port `3000`; publish test instances only on loopback, without host-directory mounts.
+
+Do not restore an unreviewed previous image automatically after a security incident. Preserve evidence separately and explicitly approve the replacement image before restoring service.
+
 ## 📞 Support
 
 If you encounter any issues or have questions:

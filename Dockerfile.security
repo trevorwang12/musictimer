@@ -1,0 +1,19 @@
+FROM node@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS builder
+WORKDIR /app
+RUN chown 1000:1000 /app
+USER 1000:1000
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --chown=1000:1000 package.json package-lock.json ./
+RUN npm ci --ignore-scripts --no-fund && npm audit --omit=dev --audit-level=high && npm rebuild
+COPY --chown=1000:1000 . .
+RUN NODE_ENV=production npm run build
+
+FROM node@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+WORKDIR /app
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+COPY --from=builder --chown=1000:1000 /app/.next/standalone/ ./
+COPY --from=builder --chown=1000:1000 /app/healthcheck.js ./healthcheck.js
+USER 1000:1000
+EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 CMD ["node", "healthcheck.js"]
+CMD ["node", "server.js"]
