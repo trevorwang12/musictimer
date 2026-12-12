@@ -1,0 +1,9 @@
+[Unit]
+Description=Maintain the isolated timerwithmusic reverse-proxy network link
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/timerwithmusic-secure/scripts/ensure-proxy-network.sh
+TimeoutStartSec=20

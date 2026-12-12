@@ -1,0 +1,24 @@
+http:
+  routers:
+    timerwithmusic-secure-http:
+      rule: Host(`timerwithmusics.com`) || Host(`www.timerwithmusics.com`)
+      priority: 10000
+      service: timerwithmusic-secure
+      middlewares:
+        - redirect-to-https
+      entryPoints:
+        - web
+    timerwithmusic-secure-https:
+      rule: Host(`timerwithmusics.com`) || Host(`www.timerwithmusics.com`)
+      priority: 10000
+      service: timerwithmusic-secure
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+  services:
+    timerwithmusic-secure:
+      loadBalancer:
+        servers:
+          - url: http://timerwithmusic-secure-backend:3000
+        passHostHeader: true

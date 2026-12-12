@@ -501,7 +501,7 @@ docker compose --env-file /dev/null -p timer-security -f compose.security.yml up
 
 The Open Graph route draws its icons locally so that generating a sharing image does not need an external emoji or font CDN. Browser-loaded third-party services are separate from server egress controls. A `noexec` mount blocks direct executable launches but does not stop an interpreter from executing supplied code; these controls do not replace dependency patching or a host integrity investigation.
 
-Keep the previous Dokploy Application paused and automatic deployment disabled when adopting this Compose entry point. Do not deploy this service through the old Application button: it does not apply this Compose policy. Public routing and restart policy require a separate reviewed change before restoring service.
+Keep the previous Dokploy Application paused and automatic deployment disabled when adopting this Compose entry point. Do not deploy this service through the old Application button: it does not apply this Compose policy. The base configuration remains fail-closed; only the separately reviewed `compose.public.yml` overlay requests one instance and `unless-stopped` recovery after a Docker restart.
 
 On the deployment host, save the reviewed local image ID in the ignored `.env.security-release` file and use the guarded operator script:
 
@@ -513,7 +513,19 @@ bash scripts/security-compose.sh pause
 bash scripts/security-compose.sh status
 ```
 
-The script rejects moving tags, ignores an inherited `TWM_IMAGE` override, and never publishes a port. `verify` runs in a separate Compose project, recreates its test container, repeats isolation checks, and scales that test project back to zero on exit. The default action is `status`; there is deliberately no public-start action. Updating the image requires an explicitly reviewed immutable ID and rerunning validation.
+The script rejects moving tags, ignores an inherited `TWM_IMAGE` override, and never publishes a port. `verify` runs in a separate Compose project, recreates its test container, repeats isolation checks, and scales that test project back to zero on exit. The default action is `status`. Updating the image requires an explicitly reviewed immutable ID and rerunning validation.
+
+### Approved public routing
+
+Only after explicit release approval, `bash scripts/security-compose.sh validate-public` validates the public overlay and `bash scripts/security-compose.sh start` starts one healthy instance. `bash scripts/security-compose.sh pause` returns it to zero. The overlay changes only the replica count, restart policy, and private backend DNS alias; all base isolation limits remain active, with no host port publishing.
+
+On this VPS the deployment directory is `/opt/timerwithmusic-secure`. `deploy/traefik-timerwithmusic-secure.yml` routes only `timerwithmusics.com` and `www.timerwithmusics.com` through the existing HTTPS proxy to the private backend. Its distinct router names and explicit priority keep the old, paused Application routes from taking over. The original routing file is retained; the new file belongs in `/etc/dokploy/traefik/dynamic/` after internal checks pass. Do not change the proxy's other routes or restart the shared proxy as part of this deployment.
+
+Install the two `deploy/timerwithmusic-proxy-link.*` units in `/etc/systemd/system/`, run `systemctl daemon-reload`, and enable `timerwithmusic-proxy-link.timer` with `systemctl enable --now timerwithmusic-proxy-link.timer`. The oneshot service invokes the fixed-name, idempotent `scripts/ensure-proxy-network.sh` every 30 seconds. It attaches the existing `dokploy-traefik` container only to this application's internal network, with a lower gateway priority, and repairs that link if the proxy is later recreated. It never starts the application or restarts the proxy. A full proxy recreation test should not be performed on a shared live VPS merely to test this timer.
+
+After routing is installed, verify both public HTTPS hostnames, the direct origin with certificate validation, HTTP-to-HTTPS redirects, page/static/audio requests, and browser timer controls. Save release evidence outside the repository. If release validation fails, pause the new instance; do not bring back an unreviewed previous image.
+
+The `sucrase` override removes the obsolete standalone `glob` dependency chain. Production and development dependency audits must be recorded separately. Framework-vendored packages without version metadata are outside ordinary lockfile audit coverage: the retained bundled `glob` reference was traced to the framework's file-tracing analyzer, and the application source contains no direct `glob` calls. This is a scoped exposure review, not a claim that all bundled framework or operating-system code is vulnerability-free.
 
 ## 📞 Support
 

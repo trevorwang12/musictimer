@@ -45,6 +45,7 @@
     "next": {
       "postcss": "8.5.23"
     },
-    "postcss-selector-parser": "6.1.5"
+    "postcss-selector-parser": "6.1.5",
+    "sucrase": "3.35.1"
   }
 }

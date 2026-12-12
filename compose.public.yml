@@ -1,0 +1,8 @@
+services:
+  app:
+    scale: 1
+    restart: unless-stopped
+    networks:
+      isolated:
+        aliases:
+          - timerwithmusic-secure-backend

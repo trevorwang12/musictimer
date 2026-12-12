@@ -13,12 +13,21 @@ esac
 [ "${#digest}" -eq 64 ] || { printf 'Invalid image digest length\n' >&2; exit 2; }
 docker image inspect "sha256:$digest" >/dev/null
 project=timerwithmusic-secure
+files=(-f "$root/compose.security.yml")
 compose() {
-  env -u TWM_IMAGE docker compose --env-file "$root/.env.security-release" -p "$project" -f "$root/compose.security.yml" "$@"
+  env -u TWM_IMAGE docker compose --env-file "$root/.env.security-release" -p "$project" "${files[@]}" "$@"
 }
 case "${1:-status}" in
   status) compose ps --all ;;
   validate) compose config --quiet ;;
+  start|validate-public)
+    files+=(-f "$root/compose.public.yml")
+    compose config --quiet
+    if [ "$1" = start ]; then
+      compose up -d --wait --wait-timeout 60
+      bash "$root/scripts/ensure-proxy-network.sh"
+    fi
+    ;;
   pause) compose up -d --scale app=0 ;;
   verify)
     project=timerwithmusic-secure-verify
@@ -31,5 +40,5 @@ case "${1:-status}" in
     [ "$before" != "$after" ]
     compose exec -T app node --input-type=module < "$root/scripts/verify-isolation.mjs"
     ;;
-  *) printf 'Usage: bash scripts/security-compose.sh [status|validate|pause|verify]\n' >&2; exit 2 ;;
+  *) printf 'Usage: bash scripts/security-compose.sh [status|validate|validate-public|start|pause|verify]\n' >&2; exit 2 ;;
 esac
