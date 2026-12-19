@@ -594,6 +594,7 @@ export default function Home() {
                 <Link href="/help" className="block text-muted-foreground hover:text-foreground">Help & Tips</Link>
                 <Link href="/privacy" className="block text-muted-foreground hover:text-foreground">Privacy Policy</Link>
                 <Link href="/terms" className="block text-muted-foreground hover:text-foreground">Terms of Service</Link>
+                <a href="https://bonknewton.com/" rel="noopener" className="block text-muted-foreground hover:text-foreground">Bonk Newton Trivia</a>
               </div>
             </div>
           </div>

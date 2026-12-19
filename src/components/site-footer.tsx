@@ -28,6 +28,7 @@ export function SiteFooter({ copyright = "Free online countdown timer." }: SiteF
           <Link href="/help" className="hover:text-foreground">Help</Link>
           <Link href="/privacy" className="hover:text-foreground">Privacy</Link>
           <Link href="/terms" className="hover:text-foreground">Terms</Link>
+          <a href="https://bonknewton.com/" rel="noopener" className="hover:text-foreground">Bonk Newton Trivia</a>
         </div>
         <p>&copy; 2026 Timer with Music. {copyright}</p>
       </div>
