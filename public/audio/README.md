@@ -9,6 +9,20 @@ This directory contains background music files for the Timer with Music applicat
 - `cafe.mp3` - Coffee shop ambiance (5.8 MB, 5:30)
 - `white.mp3` - White noise for focus (2.9 MB, 3:00)
 
+## 🎚️ Ambient Noise Mixer Tracks (`public/audio/mixer/`)
+
+All mixer tracks are seamless crossfaded stereo 44.1kHz MP3 loops (96kbps, ~2.5 MB total) balanced for comfortable multi-track blending on `/ambient-noise-mixer`:
+
+- `rain-on-window.mp3` — Gentle rain on glass panes (`remvze/moodist`, MIT / CC0 / Pixabay Content License)
+- `library.mp3` — Quiet library hall ambience (`remvze/moodist`, MIT / CC0 / Pixabay Content License)
+- `paper-pages.mp3` — Soft ASMR page turning (`remvze/moodist`, MIT / CC0 / Pixabay Content License)
+- `fireplace.mp3` — Crackling hearth fireplace (`inchadney` via Freesound #132534 / `Muges/ambientsounds`, **CC0**)
+- `kettle-steam.mp3` — Gentle simmering kettle / tea room steam (`remvze/moodist`, MIT / CC0 / Pixabay Content License)
+- `distant-thunder.mp3` — Soft rolling distant thunder (`remvze/moodist`, MIT / CC0 / Pixabay Content License)
+- `brown-noise.mp3` — Warm low-pass brown noise (`remvze/moodist`, MIT / CC0 / Pixabay Content License)
+
+The mixer also reuses `/audio/cafe-ambiance.mp3` from this directory for the Café & Tea House channel.
+
 ## 🔄 How the Loop System Works
 
 ```javascript

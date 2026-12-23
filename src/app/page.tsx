@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Clock, Music, Volume2, Smartphone, Zap, Focus, Heart, CheckCircle, Presentation, Dumbbell, Gauge, Leaf, MoonStar, Snowflake } from "lucide-react";
+import { Clock, Music, Volume2, Smartphone, Zap, Focus, Heart, CheckCircle, Presentation, Dumbbell, Gauge, Leaf, MoonStar, Snowflake, SlidersHorizontal } from "lucide-react";
 import TimerWrapper from "@/components/timer-wrapper";
 import DurationPickerWrapper from "@/components/duration-picker-wrapper";
 import { Metadata } from "next";
@@ -77,6 +77,7 @@ export const metadata: Metadata = {
 
 // Special timers that are not time-based
 const SPECIAL_TIMERS = [
+  { href: "/ambient-noise-mixer", title: "Ambient Mixer", description: "Library, rain & café layers", icon: SlidersHorizontal },
   { href: "/hiit", title: "HIIT Timer", description: "Interval training", icon: Zap },
   { href: "/tabata-timer-with-music", title: "Tabata Timer", description: "Automatic 20/10 rounds", icon: Dumbbell },
   { href: "/timer/30-seconds-music", title: "30 Second Timer", description: "Fast micro interval", icon: Gauge },
@@ -578,6 +579,7 @@ export default function Home() {
             <div>
               <h4 className="font-medium mb-4">Features</h4>
               <div className="space-y-2 text-sm">
+                <Link href="/ambient-noise-mixer" className="block text-muted-foreground hover:text-foreground">Ambient Noise Mixer</Link>
                 <Link href="/pomodoro" className="block text-muted-foreground hover:text-foreground">Pomodoro Timer</Link>
                 <Link href="/hiit" className="block text-muted-foreground hover:text-foreground">HIIT Timer</Link>
                 <Link href="/tabata-timer-with-music" className="block text-muted-foreground hover:text-foreground">Tabata Timer</Link>

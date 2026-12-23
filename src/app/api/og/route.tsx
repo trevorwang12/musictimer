@@ -45,6 +45,7 @@ export async function GET(request: NextRequest) {
       christmas: { title: `${timeDisplay} Christmas Timer`, subtitle: 'A Festive Holiday Countdown', circle: timeDisplay },
       tabata: { title: 'Tabata Timer with Music', subtitle: 'Automatic Work / Rest Rounds', circle: '20/10' },
       seconds: { title: '30 Second Timer with Music', subtitle: 'Fast - Precise - Repeatable', circle: '30s' },
+      mixer: { title: 'Ambient Noise Mixer', subtitle: 'Library · Rain · Café · Auto Fade-Out', circle: '8ch' },
     };
     const selectedMode = modeCopy[mode];
     const title = selectedMode?.title ?? `${timeDisplay} Timer with Music`;

@@ -18,6 +18,7 @@ export function SiteFooter({ copyright = "Free online countdown timer." }: SiteF
         </div>
         <div className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm">
           <Link href="/classroom-timer-with-music" className="hover:text-foreground">Classroom</Link>
+          <Link href="/ambient-noise-mixer" className="hover:text-foreground">Ambient Mixer</Link>
           <Link href="/tabata-timer-with-music" className="hover:text-foreground">Tabata</Link>
           <Link href="/timer/30-seconds-music" className="hover:text-foreground">30 Seconds</Link>
           <Link href="/fall-timer-with-music" className="hover:text-foreground">Fall</Link>

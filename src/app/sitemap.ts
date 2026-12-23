@@ -53,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/ambient-noise-mixer`,
+      lastModified: '2026-12-23',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/help`,
       lastModified: '2025-08-21',
       changeFrequency: 'monthly',
