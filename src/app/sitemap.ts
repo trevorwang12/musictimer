@@ -65,6 +65,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/intermittent-fasting-timer`,
+      lastModified: '2026-12-25',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/lofi-pomodoro`,
+      lastModified: '2026-12-25',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/charades-word-generator`,
+      lastModified: '2026-12-25',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/help`,
       lastModified: '2025-08-21',
       changeFrequency: 'monthly',

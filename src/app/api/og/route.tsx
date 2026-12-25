@@ -47,6 +47,9 @@ export async function GET(request: NextRequest) {
       seconds: { title: '30 Second Timer with Music', subtitle: 'Fast - Precise - Repeatable', circle: '30s' },
       mixer: { title: 'Ambient Noise Mixer', subtitle: 'Library · Rain · Café · Auto Fade-Out', circle: '8ch' },
       adhd: { title: 'ADHD Body Doubling Timer', subtitle: 'Short Sprints · Tasks · Gentle Chimes', circle: '15/5' },
+      fasting: { title: '16:8 Fasting Timer', subtitle: 'Stages · No App · Private Local Log', circle: '16:8' },
+      lofi: { title: 'Lo-Fi Pomodoro Studio', subtitle: 'Animated Scenes · Mixer · To-Do', circle: '25/5' },
+      charades: { title: 'Charades Word Generator', subtitle: 'Big Word Cards · Tilt Play · Buzzer', circle: '60s' },
     };
     const selectedMode = modeCopy[mode];
     const title = selectedMode?.title ?? `${timeDisplay} Timer with Music`;

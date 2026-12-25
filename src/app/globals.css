@@ -153,3 +153,97 @@ img, video {
     outline-offset: 4px;
   }
 }
+
+/* Lo-Fi Pomodoro Studio ambient scene animations */
+@keyframes lofi-rain-fall {
+  0% {
+    transform: translate3d(0, -12%, 0) rotate(12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(-40px, 115vh, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes lofi-float-up {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(18px, -110px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes lofi-twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes lofi-steam-rise {
+  0% {
+    transform: translate3d(0, 10px, 0) scaleX(1);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.22;
+  }
+  65% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(24px, -180px, 0) scaleX(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes lofi-aura-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.lofi-raindrop {
+  animation: lofi-rain-fall linear infinite;
+}
+
+.lofi-dust {
+  animation: lofi-float-up ease-in-out infinite;
+}
+
+.lofi-star {
+  animation: lofi-twinkle ease-in-out infinite;
+}
+
+.lofi-steam {
+  animation: lofi-steam-rise ease-in-out infinite;
+}
+
+.lofi-aura {
+  animation: lofi-aura-breathe 9s ease-in-out infinite;
+}
