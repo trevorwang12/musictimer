@@ -59,6 +59,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/adhd-pomodoro-timer`,
+      lastModified: '2026-12-25',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/help`,
       lastModified: '2025-08-21',
       changeFrequency: 'monthly',

@@ -46,6 +46,7 @@ export async function GET(request: NextRequest) {
       tabata: { title: 'Tabata Timer with Music', subtitle: 'Automatic Work / Rest Rounds', circle: '20/10' },
       seconds: { title: '30 Second Timer with Music', subtitle: 'Fast - Precise - Repeatable', circle: '30s' },
       mixer: { title: 'Ambient Noise Mixer', subtitle: 'Library · Rain · Café · Auto Fade-Out', circle: '8ch' },
+      adhd: { title: 'ADHD Body Doubling Timer', subtitle: 'Short Sprints · Tasks · Gentle Chimes', circle: '15/5' },
     };
     const selectedMode = modeCopy[mode];
     const title = selectedMode?.title ?? `${timeDisplay} Timer with Music`;
